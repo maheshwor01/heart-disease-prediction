@@ -1,0 +1,28 @@
+{% extends "prediction/base.html" %}
+{% block title %}Parameter Details{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <h5 class="text-primary mb-3">📄 Parameter Details & Interpretation</h5>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Normal Range</th>
+                    <th>Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.param }}</td>
+                    <td>{{ row.range }}</td>
+                    <td>{{ row.meaning }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "prediction/base.html" %}
+{% block title %}Prediction Detail{% endblock %}
+
+{% block content %}
+<div class="card-panel mx-auto" style="max-width: 700px;">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <h5 class="text-primary mb-0">{{ obj.name }}</h5>
+        <a href="{% url 'prediction:download_report' obj.id %}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-file-earmark-pdf"></i> PDF Report
+        </a>
+    </div>
+
+    <div class="text-center mb-4 p-3" style="background:#f8fafc; border-radius:12px;">
+        {% if obj.is_high_risk %}
+            <span class="badge-high fs-5">{{ obj.prediction }}</span>
+        {% else %}
+            <span class="badge-low fs-5">{{ obj.prediction }}</span>
+        {% endif %}
+        <p class="mt-2 mb-0 text-muted">Confidence: <strong>{{ obj.probability }}%</strong>
+            &nbsp;<span class="chip chip-model">{{ obj.model_used }}</span></p>
+        <p class="text-muted small mb-0">{{ obj.created_at|date:"Y-m-d H:i" }}</p>
+    </div>
+
+    <h6 class="text-muted mb-2">Clinical Parameters</h6>
+    <div class="table-responsive mb-4">
+        <table class="table table-sm table-striped">
+            <tbody>
+                <tr><th>Age</th><td>{{ obj.age }}</td><th>Sex</th><td>{{ obj.get_sex_display }}</td></tr>
+                <tr><th>Chest Pain Type</th><td>{{ obj.cp }}</td><th>Resting BP</th><td>{{ obj.trestbps }}</td></tr>
+                <tr><th>Cholesterol</th><td>{{ obj.chol }}</td><th>Fasting BS &gt; 120</th><td>{{ obj.get_fbs_display }}</td></tr>
+                <tr><th>Rest ECG</th><td>{{ obj.restecg }}</td><th>Max Heart Rate</th><td>{{ obj.thalach }}</td></tr>
+                <tr><th>Exercise Angina</th><td>{{ obj.get_exang_display }}</td><th>Oldpeak</th><td>{{ obj.oldpeak }}</td></tr>
+                <tr><th>Slope</th><td>{{ obj.slope }}</td><th>CA</th><td>{{ obj.ca }}</td></tr>
+                <tr><th>Thal</th><td>{{ obj.thal }}</td><td></td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    {% if obj.explanation %}
+    <h6 class="text-muted mb-2">Top Contributing Factors</h6>
+    {% for f in obj.explanation %}
+    <div class="mb-2">
+        <div class="d-flex justify-content-between small">
+            <span>{{ f.label }}</span>
+            <span class="{% if f.contribution > 0 %}text-danger{% else %}text-success{% endif %}">{{ f.direction }}</span>
+        </div>
+        <div class="factor-bar">
+            <div class="factor-bar-fill {% if f.contribution > 0 %}up{% else %}down{% endif %}" style="width: {{ f.bar_pct }}%;"></div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'prediction:history' %}" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Back to History</a>
+</div>
+{% endblock %}

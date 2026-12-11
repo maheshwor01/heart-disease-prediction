@@ -1,0 +1,205 @@
+{
+  "best_model": "Random Forest",
+  "leaderboard": [
+    {
+      "model": "Random Forest",
+      "cv_accuracy_mean": 0.8139,
+      "cv_accuracy_std": 0.0733,
+      "test_accuracy": 0.8361,
+      "precision": 0.7805,
+      "recall": 0.9697,
+      "f1_score": 0.8649,
+      "roc_auc": 0.9134
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_accuracy_mean": 0.8136,
+      "cv_accuracy_std": 0.1007,
+      "test_accuracy": 0.8033,
+      "precision": 0.7692,
+      "recall": 0.9091,
+      "f1_score": 0.8333,
+      "roc_auc": 0.869
+    },
+    {
+      "model": "KNN",
+      "cv_accuracy_mean": 0.8098,
+      "cv_accuracy_std": 0.0521,
+      "test_accuracy": 0.8197,
+      "precision": 0.7895,
+      "recall": 0.9091,
+      "f1_score": 0.8451,
+      "roc_auc": 0.8837
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_accuracy_mean": 0.7521,
+      "cv_accuracy_std": 0.0918,
+      "test_accuracy": 0.8033,
+      "precision": 0.7838,
+      "recall": 0.8788,
+      "f1_score": 0.8286,
+      "roc_auc": 0.8745
+    },
+    {
+      "model": "Decision Tree",
+      "cv_accuracy_mean": 0.7229,
+      "cv_accuracy_std": 0.1089,
+      "test_accuracy": 0.7869,
+      "precision": 0.75,
+      "recall": 0.9091,
+      "f1_score": 0.8219,
+      "roc_auc": 0.8176
+    }
+  ],
+  "confusion_matrix": [
+    [
+      19,
+      9
+    ],
+    [
+      1,
+      32
+    ]
+  ],
+  "confusion_labels": [
+    "Low Risk (0)",
+    "High Risk (1)"
+  ],
+  "roc_curve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.0303
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.5758
+    },
+    {
+      "fpr": 0.0714,
+      "tpr": 0.5758
+    },
+    {
+      "fpr": 0.0714,
+      "tpr": 0.6061
+    },
+    {
+      "fpr": 0.1429,
+      "tpr": 0.6061
+    },
+    {
+      "fpr": 0.1429,
+      "tpr": 0.6364
+    },
+    {
+      "fpr": 0.1786,
+      "tpr": 0.6364
+    },
+    {
+      "fpr": 0.1786,
+      "tpr": 0.8788
+    },
+    {
+      "fpr": 0.2143,
+      "tpr": 0.8788
+    },
+    {
+      "fpr": 0.2143,
+      "tpr": 0.9091
+    },
+    {
+      "fpr": 0.2857,
+      "tpr": 0.9091
+    },
+    {
+      "fpr": 0.2857,
+      "tpr": 0.9697
+    },
+    {
+      "fpr": 0.4286,
+      "tpr": 0.9697
+    },
+    {
+      "fpr": 0.4286,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "cp",
+      "label": "Chest Pain Type",
+      "importance": 0.163
+    },
+    {
+      "feature": "thal",
+      "label": "Thalassemia",
+      "importance": 0.1247
+    },
+    {
+      "feature": "thalach",
+      "label": "Max Heart Rate",
+      "importance": 0.11
+    },
+    {
+      "feature": "oldpeak",
+      "label": "Oldpeak",
+      "importance": 0.1075
+    },
+    {
+      "feature": "ca",
+      "label": "Major Vessels (CA)",
+      "importance": 0.0938
+    },
+    {
+      "feature": "exang",
+      "label": "Exercise Angina",
+      "importance": 0.0783
+    },
+    {
+      "feature": "chol",
+      "label": "Cholesterol",
+      "importance": 0.0737
+    },
+    {
+      "feature": "age",
+      "label": "Age",
+      "importance": 0.0711
+    },
+    {
+      "feature": "trestbps",
+      "label": "Resting BP",
+      "importance": 0.0636
+    },
+    {
+      "feature": "slope",
+      "label": "Slope",
+      "importance": 0.061
+    },
+    {
+      "feature": "sex",
+      "label": "Sex",
+      "importance": 0.028
+    },
+    {
+      "feature": "restecg",
+      "label": "Rest ECG",
+      "importance": 0.0183
+    },
+    {
+      "feature": "fbs",
+      "label": "Fasting Blood Sugar",
+      "importance": 0.007
+    }
+  ],
+  "dataset_size": 303,
+  "train_size": 242,
+  "test_size": 61
+}

@@ -1,0 +1,35 @@
+{% extends "prediction/base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width: 420px;">
+    <h4 class="text-center text-primary mb-4">📝 Create Account</h4>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            {{ form.username }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            {{ form.email }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            {{ form.password1 }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            {{ form.password2 }}
+        </div>
+        {% if form.errors %}
+            <div class="alert alert-danger py-2">
+                {% for field in form %}{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}{% endfor %}
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+    </form>
+    <p class="text-center mt-3 mb-0">
+        Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+    </p>
+</div>
+{% endblock %}

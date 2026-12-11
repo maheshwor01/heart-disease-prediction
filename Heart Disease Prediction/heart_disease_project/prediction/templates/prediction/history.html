@@ -1,0 +1,79 @@
+{% extends "prediction/base.html" %}
+{% block title %}Prediction History{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <h5 class="text-primary mb-3"><i class="bi bi-clock-history"></i> Prediction History</h5>
+
+    <div class="mb-3">
+        <a href="?filter=all" class="btn btn-sm {% if filter_type == 'all' %}btn-dark{% else %}btn-outline-dark{% endif %} filter-btn">All</a>
+        <a href="?filter=high" class="btn btn-sm {% if filter_type == 'high' %}btn-danger{% else %}btn-outline-danger{% endif %} filter-btn">High Risk</a>
+        <a href="?filter=low" class="btn btn-sm {% if filter_type == 'low' %}btn-success{% else %}btn-outline-success{% endif %} filter-btn">Low Risk</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Date</th>
+                    <th>Name</th>
+                    {% if request.user.is_staff %}<th>User</th>{% endif %}
+                    <th>Age</th>
+                    <th>Sex</th>
+                    <th>CP</th>
+                    <th>Chol</th>
+                    <th>Prediction</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in page_obj %}
+                <tr>
+                    <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                    <td>{{ item.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ item.name }}</td>
+                    {% if request.user.is_staff %}<td>{{ item.user.username|default:"—" }}</td>{% endif %}
+                    <td>{{ item.age }}</td>
+                    <td>{{ item.sex }}</td>
+                    <td>{{ item.cp }}</td>
+                    <td>{{ item.chol }}</td>
+                    <td>
+                        {% if item.is_high_risk %}
+                            <span class="badge-high">{{ item.prediction }}</span>
+                        {% else %}
+                            <span class="badge-low">{{ item.prediction }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-nowrap">
+                        <a href="{% url 'prediction:prediction_detail' item.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                        <a href="{% url 'prediction:download_report' item.id %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-pdf"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="10" class="text-center text-muted">No predictions yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav>
+        <ul class="pagination">
+            {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?filter={{ filter_type }}&page={{ num }}">{{ num }}</a>
+                </li>
+            {% endfor %}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?filter={{ filter_type }}&page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    <a href="{% url 'prediction:home' %}" class="btn btn-primary mt-2"><i class="bi bi-plus-lg"></i> Make New Prediction</a>
+</div>
+{% endblock %}

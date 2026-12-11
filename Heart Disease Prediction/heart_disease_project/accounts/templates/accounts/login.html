@@ -1,0 +1,25 @@
+{% extends "prediction/base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width: 420px;">
+    <h4 class="text-center text-primary mb-4">🔐 Log In</h4>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        {% if form.errors %}
+            <div class="alert alert-danger py-2">Invalid username or password.</div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Log In</button>
+    </form>
+    <p class="text-center mt-3 mb-0">
+        No account? <a href="{% url 'accounts:signup' %}">Sign up</a>
+    </p>
+</div>
+{% endblock %}

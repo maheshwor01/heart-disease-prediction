@@ -1,0 +1,133 @@
+{% extends "prediction/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h5 class="text-primary mb-3"><i class="bi bi-graph-up"></i> Analytics Dashboard</h5>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Predictions</div>
+            <div class="stat-value">{{ total }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card high">
+            <div class="stat-label">High Risk</div>
+            <div class="stat-value text-danger">{{ high_risk }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card low">
+            <div class="stat-label">Low Risk</div>
+            <div class="stat-value text-success">{{ low_risk }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card-panel">
+            <h6 class="text-muted mb-3">Risk Distribution</h6>
+            <canvas id="riskChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-panel">
+            <h6 class="text-muted mb-3">Age Group Distribution</h6>
+            <canvas id="ageChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-12">
+        <div class="card-panel">
+            <h6 class="text-muted mb-3">Prediction Trend (Cumulative)</h6>
+            <canvas id="trendChart" height="150"></canvas>
+        </div>
+    </div>
+</div>
+
+{% if metrics %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card-panel">
+            <h6 class="text-muted mb-3">Model Leaderboard (Cross-Validated)</h6>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped">
+                    <thead><tr><th>Model</th><th>CV Acc</th><th>Test Acc</th><th>ROC-AUC</th></tr></thead>
+                    <tbody>
+                        {% for row in metrics.leaderboard %}
+                        <tr {% if row.model == metrics.best_model %}class="table-primary fw-bold"{% endif %}>
+                            <td>{{ row.model }}{% if row.model == metrics.best_model %} <span class="chip chip-model">active</span>{% endif %}</td>
+                            <td>{{ row.cv_accuracy_mean }}</td>
+                            <td>{{ row.test_accuracy }}</td>
+                            <td>{{ row.roc_auc }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-panel">
+            <h6 class="text-muted mb-3">Global Feature Importance ({{ metrics.best_model }})</h6>
+            <canvas id="importanceChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+const riskCtx = document.getElementById('riskChart');
+new Chart(riskCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['High Risk', 'Low Risk'],
+        datasets: [{ data: [{{ high_risk }}, {{ low_risk }}], backgroundColor: ['#dc2626', '#16a34a'] }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+});
+
+const ageCtx = document.getElementById('ageChart');
+new Chart(ageCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ age_labels|safe }},
+        datasets: [{ label: 'Patients', data: {{ age_values|safe }}, backgroundColor: '#2563eb' }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+});
+
+const trendCtx = document.getElementById('trendChart');
+new Chart(trendCtx, {
+    type: 'line',
+    data: {
+        labels: {{ trend_labels|safe }},
+        datasets: [
+            { label: 'High Risk (cumulative)', data: {{ trend_high|safe }}, borderColor: '#dc2626', tension: 0.3 },
+            { label: 'Low Risk (cumulative)', data: {{ trend_low|safe }}, borderColor: '#16a34a', tension: 0.3 }
+        ]
+    },
+    options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+});
+
+{% if metrics %}
+const importanceCtx = document.getElementById('importanceChart');
+new Chart(importanceCtx, {
+    type: 'bar',
+    data: {
+        labels: [{% for f in metrics.feature_importance %}"{{ f.label }}",{% endfor %}],
+        datasets: [{ label: 'Importance', data: [{% for f in metrics.feature_importance %}{{ f.importance }},{% endfor %}], backgroundColor: '#7c3aed' }]
+    },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } } }
+});
+{% endif %}
+</script>
+{% endblock %}
